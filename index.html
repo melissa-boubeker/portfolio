@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Boubeker Melissa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Source+Sans+3:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f4f1;
+    --bg-tertiary: #eeecea;
+    --bg-info: #e6f1fb;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b6b68;
+    --text-info: #185fa5;
+    --border-tertiary: rgba(0,0,0,0.12);
+    --border-secondary: rgba(0,0,0,0.2);
+    --border-primary: rgba(0,0,0,0.3);
+    --border-info: rgba(24,95,165,0.35);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--bg-tertiary); color: var(--text-primary); min-height: 100vh; }
+  .portfolio { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+
+  .header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 2rem; border-bottom: 0.5px solid var(--border-primary); margin-bottom: 2.5rem; }
+  .name { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 500; letter-spacing: -1px; line-height: 1.1; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tag-badge { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 4px; letter-spacing: 0.6px; text-transform: uppercase; }
+  .tag-blue { color: #185fa5; background: #e6f1fb; border: 0.5px solid rgba(24,95,165,0.35); }
+  .tag-teal { color: #0f6e56; background: #e1f5ee; border: 0.5px solid #9fe1cb; }
+  .header-contact { text-align: right; font-size: 13px; color: #6b6b68; line-height: 2.1; }
+  .header-contact a { color: #185fa5; text-decoration: none; }
+
+  .nav { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; border-bottom: 0.5px solid var(--border-tertiary); padding-bottom: 1rem; }
+  .nav-btn { background: none; border: none; font-family: 'Source Sans 3', sans-serif; font-size: 14px; color: #6b6b68; cursor: pointer; padding: 4px 0; border-bottom: 2px solid transparent; transition: color 0.2s; }
+  .nav-btn.active { color: #1a1a1a; border-bottom: 2px solid #1a1a1a; font-weight: 500; }
+  .nav-btn:hover { color: #1a1a1a; }
+
+  .section { display: none; animation: fadeIn 0.2s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; }
+  .about-text { grid-column: 1 / -1; font-size: 15px; line-height: 1.85; color: #6b6b68; padding: 1.5rem; background: #fff; border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-lg); }
+  .stat-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1.25rem; text-align: center; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 500; color: #1a1a1a; }
+  .stat-label { font-size: 12px; color: #6b6b68; margin-top: 4px; }
+
+  /* OBJECTIF */
+  .objectif-banner { background: #e6f1fb; border: 0.5px solid rgba(24,95,165,0.35); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; }
+  .objectif-label { font-size: 11px; font-weight: 500; color: #185fa5; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  .objectif-text { font-size: 15px; line-height: 1.8; color: #1a1a1a; }
+  .objectif-pills { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .obj-pill { font-size: 12px; padding: 5px 14px; border-radius: 4px; font-weight: 500; }
+  .obj-pill.cyber { background: #e1f5ee; color: #0f6e56; border: 0.5px solid #9fe1cb; }
+  .obj-pill.reseau { background: #e6f1fb; color: #185fa5; border: 0.5px solid rgba(24,95,165,0.35); }
+  .obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .obj-card { background: #fff; border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-lg); padding: 1.25rem; }
+  .obj-card-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 500; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 0.5px solid var(--border-tertiary); }
+  .obj-card-list { font-size: 13px; color: #6b6b68; line-height: 1.8; }
+
+  /* PROJETS */
+  .year-group { margin-bottom: 2.5rem; }
+  .year-label { font-size: 11px; font-weight: 500; color: #6b6b68; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 0.5px solid var(--border-tertiary); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .project-card { background: #fff; border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-lg); overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+  .project-card:hover { border-color: var(--border-secondary); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .project-thumb { width: 100%; height: 130px; object-fit: cover; display: block; }
+  .project-thumb-placeholder { width: 100%; height: 130px; display: flex; align-items: center; justify-content: center; background: var(--bg-secondary); }
+  .project-body { padding: 1rem; }
+  .project-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 500; margin-bottom: 6px; color: #1a1a1a; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .ptag { font-size: 11px; padding: 2px 8px; border-radius: 3px; background: var(--bg-secondary); color: #6b6b68; border: 0.5px solid var(--border-tertiary); }
+  .project-desc { font-size: 13px; color: #6b6b68; line-height: 1.6; }
+
+  /* COMPETENCES */
+  .skills-section { margin-bottom: 1.75rem; }
+  .skills-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 500; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 0.5px solid var(--border-tertiary); color: #1a1a1a; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill { font-size: 13px; padding: 6px 14px; border-radius: 4px; border: 0.5px solid var(--border-secondary); background: #fff; color: #1a1a1a; }
+  .skill-pill.hl-blue { background: #e6f1fb; border-color: rgba(24,95,165,0.35); color: #185fa5; }
+  .skill-pill.hl-teal { background: #e1f5ee; border-color: #9fe1cb; color: #0f6e56; }
+
+  /* CERTIFICATION PIX */
+  .cert-card { display: flex; align-items: center; gap: 1rem; background: #fff; border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .cert-logo { width: 44px; height: 44px; border-radius: var(--radius-md); background: #1d71b8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cert-logo span { color: #fff; font-weight: 500; font-size: 14px; letter-spacing: 0.5px; }
+  .cert-info { flex: 1; }
+  .cert-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; color: #1a1a1a; }
+  .cert-detail { font-size: 12px; color: #6b6b68; }
+  .cert-badge { font-size: 11px; padding: 3px 10px; border-radius: 3px; background: #e6f1fb; color: #185fa5; border: 0.5px solid rgba(24,95,165,0.35); white-space: nowrap; }
+
+  /* LANGUES */
+  .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .lang-card { background: #fff; border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-lg); padding: 1.25rem; text-align: center; }
+  .lang-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 500; margin-bottom: 6px; color: #1a1a1a; }
+  .lang-level { font-size: 12px; color: #6b6b68; text-transform: uppercase; letter-spacing: 0.5px; }
+  .lang-dots { display: flex; justify-content: center; gap: 5px; margin-top: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,0.15); }
+  .dot.filled { background: #1a1a1a; }
+
+  /* PARCOURS */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 0.5px; background: var(--border-secondary); }
+  .timeline-item { position: relative; margin-bottom: 1.75rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -32px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid var(--border-primary); }
+  .timeline-year { font-size: 11px; font-weight: 500; color: #6b6b68; margin-bottom: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .timeline-school { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 500; color: #1a1a1a; }
+  .timeline-where { font-size: 13px; color: #6b6b68; margin-top: 3px; }
+
+  @media (max-width: 620px) {
+    .portfolio { padding: 2rem 1.25rem; }
+    .header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .header-contact { text-align: left; }
+    .name { font-size: 34px; }
+    .projects-grid, .about-grid, .lang-grid, .obj-grid { grid-template-columns: 1fr; }
+    .about-text { grid-column: auto; }
+    .about-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="portfolio">
+
+  <div class="header">
+    <div>
+      <div class="name">Boubeker<br>Melissa</div>
+      <div class="tags">
+        <span class="tag-badge tag-teal">Cybersécurité</span>
+        <span class="tag-badge tag-blue">Réseaux</span>
+      </div>
+    </div>
+    <div class="header-contact">
+      <div>Grenoble, France</div>
+      <div><a href="mailto:boubekermelissa@gmail.com">boubekermelissa@gmail.com</a></div>
+      <div>07 43 59 53 82</div>
+      <div>Licence 3 — Université Grenoble Alpes</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showSection('about', this)">À propos</button>
+    <button class="nav-btn" onclick="showSection('objectif', this)">Objectif</button>
+    <button class="nav-btn" onclick="showSection('projets', this)">Projets</button>
+    <button class="nav-btn" onclick="showSection('competences', this)">Compétences</button>
+    <button class="nav-btn" onclick="showSection('parcours', this)">Parcours</button>
+  </nav>
+
+  <!-- ABOUT -->
+  <div class="section active" id="about">
+    <div class="about-grid">
+      <div class="about-text">Étudiante en Licence 3 Informatique à l'Université Grenoble Alpes, je me spécialise dans la sécurité des systèmes et des réseaux. Mon parcours pluridisciplinaire — MIAGE, informatique et mathématiques appliquées — m'a permis de développer une vision technique et analytique. À travers mes projets (mini-shell Unix, ELF/ARM, SAT solver, bases de données, jeux en OCaml et Java), j'ai acquis une compréhension solide des systèmes, architectures logicielles et gestion de données. Je me prépare à intégrer un Master en cybersécurité et/ou réseaux.</div>
+      <div class="stat-card"><div class="stat-number">8</div><div class="stat-label">Projets académiques</div></div>
+      <div class="stat-card"><div class="stat-number">5+</div><div class="stat-label">Langages maîtrisés</div></div>
+      <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">Langues parlées</div></div>
+    </div>
+  </div>
+
+  <!-- OBJECTIF -->
+  <div class="section" id="objectif">
+    <div class="objectif-banner">
+      <div class="objectif-label">Objectif professionnel</div>
+      <div class="objectif-text">À l'issue de ma Licence 3 Informatique, je souhaite intégrer un Master en <strong>Cybersécurité</strong> ou en <strong>Réseaux</strong> afin d'approfondir mes connaissances en sécurité des systèmes, administration réseau et protection des infrastructures numériques.</div>
+      <div class="objectif-pills">
+        <span class="obj-pill cyber">Master Cybersécurité</span>
+        <span class="obj-pill reseau">Master Réseaux</span>
+      </div>
+    </div>
+    <div class="obj-grid">
+      <div class="obj-card">
+        <div class="obj-card-title">Cybersécurité</div>
+        <div class="obj-card-list">· Systèmes bas niveau (mini-shell, ELF/ARM)<br>· Administration Linux<br>· Logique formelle & SAT solving<br>· Algorithmique avancée (C, Java, Python)<br>· Analyse de données (ML, NumPy)</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-card-title">Réseaux</div>
+        <div class="obj-card-list">· Protocoles réseau et administration<br>· Pipes & communications inter-processus<br>· Architecture système Linux<br>· Bases de données relationnelles (SQL/Oracle)<br>· Modélisation UML et conception</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJETS -->
+  <div class="section" id="projets">
+
+    <div class="year-group">
+      <div class="year-label">Licence 3 — 2025/2026</div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <img class="project-thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Sokoban_ani.gif/240px-Sokoban_ani.gif" alt="Sokoban" onerror="this.style.display='none'">
+          <div class="project-body">
+            <div class="project-name">Sokoban avec IA</div>
+            <div class="project-tags"><span class="ptag">Java</span><span class="ptag">Swing</span><span class="ptag">MVC</span><span class="ptag">BFS/A*</span></div>
+            <div class="project-desc">Jeu Sokoban complet avec interface graphique et solveur automatique BFS / DFS / A*.</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb-placeholder">
+            <svg width="200" height="80" viewBox="0 0 200 80"><rect width="200" height="80" fill="none"/><rect x="8" y="10" width="22" height="22" rx="3" fill="#e6f1fb" stroke="#b5d4f4" stroke-width="1"/><rect x="34" y="10" width="22" height="22" rx="3" fill="#e1f5ee" stroke="#9fe1cb" stroke-width="1"/><rect x="8" y="36" width="22" height="22" rx="3" fill="#faeeda" stroke="#fac775" stroke-width="1"/><rect x="34" y="36" width="22" height="22" rx="3" fill="#fcebeb" stroke="#f7c1c1" stroke-width="1"/><text x="19" y="25" text-anchor="middle" font-size="9" fill="#185fa5" font-family="monospace">spam</text><text x="45" y="25" text-anchor="middle" font-size="9" fill="#0f6e56" font-family="monospace">ham</text><text x="19" y="51" text-anchor="middle" font-size="9" fill="#854f0b" font-family="monospace">0.91</text><text x="45" y="51" text-anchor="middle" font-size="9" fill="#a32d2d" font-family="monospace">0.07</text><text x="85" y="20" font-size="10" fill="#888" font-family="sans-serif">Adaline</text><line x1="75" y1="35" x2="115" y2="25" stroke="#b5d4f4" stroke-width="0.8"/><line x1="75" y1="35" x2="115" y2="45" stroke="#9fe1cb" stroke-width="0.8"/><circle cx="75" cy="35" r="4" fill="#185fa5"/><circle cx="115" cy="25" r="3" fill="#0f6e56"/><circle cx="115" cy="45" r="3" fill="#0f6e56"/><text x="120" y="28" font-size="9" fill="#888">y=1</text><text x="120" y="48" font-size="9" fill="#888">y=0</text></svg>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Machine Learning & Deep Learning</div>
+            <div class="project-tags"><span class="ptag">Python</span><span class="ptag">NumPy</span><span class="ptag">Scikit-learn</span></div>
+            <div class="project-desc">Classificateur de spam (régression logistique, Adaline) et réseau de neurones multicouches.</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb-placeholder">
+            <svg width="200" height="80" viewBox="0 0 200 80"><rect width="200" height="80" fill="none"/><text x="10" y="20" font-family="monospace" font-size="11" fill="#185fa5">$ ls -la /home</text><text x="10" y="35" font-family="monospace" font-size="11" fill="#0f6e56">drwxr-xr-x melissa</text><text x="10" y="50" font-family="monospace" font-size="11" fill="#185fa5">$ ./myshell</text><text x="10" y="65" font-family="monospace" font-size="11" fill="#888">cmd | grep x &gt; out</text></svg>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Mini-shell Unix</div>
+            <div class="project-tags"><span class="ptag">C</span><span class="ptag">Pipes</span><span class="ptag">Signaux</span><span class="ptag">Linux</span></div>
+            <div class="project-desc">Interpréteur de commandes avec redirections, pipelines et gestion des jobs fg/bg.</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb-placeholder">
+            <svg width="200" height="80" viewBox="0 0 200 80"><rect width="200" height="80" fill="none"/><rect x="10" y="10" width="50" height="18" rx="3" fill="#e1f5ee" stroke="#9fe1cb" stroke-width="0.5"/><text x="35" y="23" text-anchor="middle" font-size="10" fill="#0f6e56" font-family="monospace">.text</text><rect x="10" y="34" width="50" height="18" rx="3" fill="#e6f1fb" stroke="#b5d4f4" stroke-width="0.5"/><text x="35" y="47" text-anchor="middle" font-size="10" fill="#185fa5" font-family="monospace">.data</text><rect x="10" y="58" width="50" height="16" rx="3" fill="#faeeda" stroke="#fac775" stroke-width="0.5"/><text x="35" y="70" text-anchor="middle" font-size="10" fill="#854f0b" font-family="monospace">.bss</text><line x1="63" y1="30" x2="90" y2="30" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/><text x="100" y="20" font-size="9" fill="#888" font-family="monospace">ELF ARM</text><rect x="90" y="25" width="100" height="40" rx="3" fill="none" stroke="#888" stroke-width="0.5"/><text x="140" y="40" text-anchor="middle" font-size="9" fill="#888" font-family="monospace">sections</text><text x="140" y="55" text-anchor="middle" font-size="9" fill="#888" font-family="monospace">fusionnées</text></svg>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Éditeur de liens ELF</div>
+            <div class="project-tags"><span class="ptag">C</span><span class="ptag">ARM</span><span class="ptag">Linux</span></div>
+            <div class="project-desc">Fusion de fichiers objets ELF, résolution des symboles et ajustement des relocations ARM.</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb-placeholder">
+            <svg width="200" height="80" viewBox="0 0 200 80"><rect width="200" height="80" fill="none"/><text x="10" y="18" font-family="monospace" font-size="9" fill="#185fa5">SELECT id, nom FROM Employe</text><text x="10" y="32" font-family="monospace" font-size="9" fill="#185fa5">JOIN Reservation USING (id)</text><text x="10" y="46" font-family="monospace" font-size="9" fill="#0f6e56">GROUP BY id</text><text x="10" y="60" font-family="monospace" font-size="9" fill="#0f6e56">HAVING COUNT(*) >= 60;</text></svg>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Gestion des Jeux Olympiques</div>
+            <div class="project-tags"><span class="ptag">SQL</span><span class="ptag">Oracle</span><span class="ptag">Python</span><span class="ptag">UML</span></div>
+            <div class="project-desc">Base de données normalisée 3NF/BCNF avec triggers, procédures stockées et requêtes avancées.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="year-group">
+      <div class="year-label">Licence 2 — 2024/2025</div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-thumb-placeholder">
+            <svg width="200" height="80" viewBox="0 0 200 80"><rect width="200" height="80" fill="none"/><rect x="30" y="8" width="22" height="22" rx="2" fill="#fff" stroke="#b5d4f4" stroke-width="1"/><rect x="56" y="8" width="22" height="22" rx="2" fill="#fff" stroke="#b5d4f4" stroke-width="1"/><rect x="82" y="8" width="22" height="22" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="1"/><rect x="108" y="8" width="22" height="22" rx="2" fill="#fff" stroke="#b5d4f4" stroke-width="1"/><text x="41" y="24" text-anchor="middle" font-size="11" fill="#185fa5">1</text><text x="67" y="24" text-anchor="middle" font-size="11" fill="#185fa5">3</text><text x="93" y="24" text-anchor="middle" font-size="11" fill="#185fa5">2</text><text x="119" y="24" text-anchor="middle" font-size="11" fill="#185fa5">4</text><text x="53" y="22" font-size="9" fill="#888">&gt;</text><rect x="30" y="34" width="22" height="22" rx="2" fill="#fff" stroke="#b5d4f4" stroke-width="1"/><rect x="56" y="34" width="22" height="22" rx="2" fill="#fff" stroke="#b5d4f4" stroke-width="1"/><rect x="82" y="34" width="22" height="22" rx="2" fill="#fff" stroke="#b5d4f4" stroke-width="1"/><rect x="108" y="34" width="22" height="22" rx="2" fill="#fff" stroke="#b5d4f4" stroke-width="1"/><text x="41" y="50" text-anchor="middle" font-size="11" fill="#185fa5">2</text><text x="67" y="50" text-anchor="middle" font-size="11" fill="#185fa5">4</text><text x="93" y="50" text-anchor="middle" font-size="11" fill="#185fa5">3</text><text x="119" y="50" text-anchor="middle" font-size="11" fill="#185fa5">1</text><text x="27" y="48" font-size="9" fill="#888">&lt;</text></svg>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Futoshiki</div>
+            <div class="project-tags"><span class="ptag">Python</span><span class="ptag">PySAT</span><span class="ptag">Logique</span><span class="ptag">SAT solver</span></div>
+            <div class="project-desc">Résolution du puzzle Futoshiki via SAT solver (Glucose3), traduit en logique propositionnelle (FNC).</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb-placeholder">
+            <svg width="200" height="80" viewBox="0 0 200 80"><rect width="200" height="80" fill="none"/><rect x="10" y="10" width="55" height="14" rx="2" fill="#e1f5ee" stroke="#9fe1cb" stroke-width="0.5"/><text x="37" y="21" text-anchor="middle" font-size="9" fill="#0f6e56" font-family="monospace">Employe</text><rect x="75" y="10" width="55" height="14" rx="2" fill="#e6f1fb" stroke="#b5d4f4" stroke-width="0.5"/><text x="102" y="21" text-anchor="middle" font-size="9" fill="#185fa5" font-family="monospace">Reservation</text><rect x="140" y="10" width="52" height="14" rx="2" fill="#faeeda" stroke="#fac775" stroke-width="0.5"/><text x="166" y="21" text-anchor="middle" font-size="9" fill="#854f0b" font-family="monospace">Materiel</text><line x1="65" y1="17" x2="75" y2="17" stroke="#888" stroke-width="0.8"/><line x1="130" y1="17" x2="140" y2="17" stroke="#888" stroke-width="0.8"/><text x="10" y="45" font-family="monospace" font-size="9" fill="#185fa5">SELECT nom, COUNT(*)</text><text x="10" y="57" font-family="monospace" font-size="9" fill="#0f6e56">INTERSECT / EXCEPT / CTE</text></svg>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Base de données — Réservation matériel</div>
+            <div class="project-tags"><span class="ptag">SQL</span><span class="ptag">SQLite3</span><span class="ptag">UML</span></div>
+            <div class="project-desc">10 requêtes avancées sur un système de réservation (INTERSECT, EXCEPT, CTE, agrégations).</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="year-group">
+      <div class="year-label">Licence 1 — 2022/2024</div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-thumb-placeholder">
+            <svg width="200" height="80" viewBox="0 0 200 80"><rect width="200" height="80" fill="none"/><polygon points="100,8 140,30 140,65 100,72 60,65 60,30" fill="none" stroke="#b5d4f4" stroke-width="1"/><circle cx="100" cy="28" r="6" fill="#378add"/><circle cx="84" cy="38" r="6" fill="#378add"/><circle cx="116" cy="38" r="6" fill="#378add"/><circle cx="100" cy="48" r="6" fill="#e6f1fb" stroke="#378add" stroke-width="1"/><circle cx="84" cy="58" r="6" fill="#e1f5ee" stroke="#9fe1cb" stroke-width="1"/><circle cx="116" cy="58" r="6" fill="#e1f5ee" stroke="#9fe1cb" stroke-width="1"/><circle cx="100" cy="62" r="5" fill="#9fe1cb"/><text x="155" y="35" font-size="10" fill="#888">OCaml</text><text x="148" y="50" font-size="10" fill="#888">fonctionnel</text></svg>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Jeu de Dames Chinoises</div>
+            <div class="project-tags"><span class="ptag">OCaml</span><span class="ptag">Prog. fonctionnelle</span></div>
+            <div class="project-desc">Implémentation complète du jeu de dames chinoises en programmation fonctionnelle OCaml.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COMPETENCES -->
+  <div class="section" id="competences">
+    <div class="skills-section">
+      <div class="skills-title">Certification</div>
+      <div class="cert-card">
+        <div class="cert-logo"><span>Pix</span></div>
+        <div class="cert-info">
+          <div class="cert-name">Certification Pix</div>
+          <div class="cert-detail">Compétences numériques — Université Grenoble Alpes</div>
+        </div>
+        <span class="cert-badge">Certifiée</span>
+      </div>
+    </div>
+    <div class="skills-section">
+      <div class="skills-title">Réseaux & Cybersécurité</div>
+      <div class="skills-grid">
+        <span class="skill-pill hl-teal">Protocoles réseau</span>
+        <span class="skill-pill hl-teal">Administration système</span>
+        <span class="skill-pill hl-teal">Cybersécurité</span>
+        <span class="skill-pill hl-teal">ELF / ARM</span>
+        <span class="skill-pill hl-blue">Linux</span>
+        <span class="skill-pill hl-blue">Pipes & signaux</span>
+      </div>
+    </div>
+    <div class="skills-section">
+      <div class="skills-title">Langages de programmation</div>
+      <div class="skills-grid">
+        <span class="skill-pill hl-blue">Python</span>
+        <span class="skill-pill hl-blue">Java</span>
+        <span class="skill-pill hl-blue">C</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">OCaml</span>
+      </div>
+    </div>
+    <div class="skills-section">
+      <div class="skills-title">Bases de données</div>
+      <div class="skills-grid">
+        <span class="skill-pill">SQL</span><span class="skill-pill">SQLite3</span><span class="skill-pill">Oracle</span><span class="skill-pill">UML</span>
+      </div>
+    </div>
+    <div class="skills-section">
+      <div class="skills-title">Machine Learning</div>
+      <div class="skills-grid">
+        <span class="skill-pill">Régression logistique</span><span class="skill-pill">Adaline</span><span class="skill-pill">Réseaux de neurones</span><span class="skill-pill">NumPy / Scikit-learn</span>
+      </div>
+    </div>
+    <div class="skills-section">
+      <div class="skills-title">Outils</div>
+      <div class="skills-grid">
+        <span class="skill-pill">Git</span><span class="skill-pill">VS Code</span><span class="skill-pill">IntelliJ</span><span class="skill-pill">Eclipse</span>
+      </div>
+    </div>
+    <div class="skills-section">
+      <div class="skills-title">Langues</div>
+      <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-name">Français</div>
+          <div class="lang-level">Courant</div>
+          <div class="lang-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Anglais</div>
+          <div class="lang-level">Intermédiaire</div>
+          <div class="lang-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Arabe</div>
+          <div class="lang-level">Langue maternelle</div>
+          <div class="lang-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARCOURS -->
+  <div class="section" id="parcours">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2025 – 2026</div>
+        <div class="timeline-school">Licence 3 Informatique</div>
+        <div class="timeline-where">Université Grenoble Alpes — Grenoble</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024 – 2025</div>
+        <div class="timeline-school">Licence 2 MIAGE</div>
+        <div class="timeline-where">Université Grenoble Alpes — Valence</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023 – 2024</div>
+        <div class="timeline-school">Licence 1 Informatique & Maths Appliquées</div>
+        <div class="timeline-where">Université Grenoble Alpes — Valence</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022 – 2023</div>
+        <div class="timeline-school">Licence 1 Informatique</div>
+        <div class="timeline-where">Université Mouloud Mammeri — Tizi-Ouzou, Algérie</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Avant 2022</div>
+        <div class="timeline-school">Baccalauréat Scientifique</div>
+        <div class="timeline-where">Lycée Fatma N'Soumer — Algérie</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
